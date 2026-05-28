@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <title>Moviefy</title>
+</head>
+<body>
+    <div id="app">
+    <!--HEADER-->
+    <header class="site-header">
+        <span class="logo">Moviefy</span>
+        
+        <div id="abrirFavoritos" class="fav-icono">
+            <img src="images/bookmark.png" alt="favoritos">
+        </div>
+    </header>
+    
+    <!--OVERLAY-->
+    <div id="overlay" class="overlay hidden"></div>
+    
+    <!--PANEL favoritos-->
+    <aside id="favoritosPanel" class="favoritos-panel"> <!--id carrito panel?-->
+        
+        <div class="favoritos-header">
+            <h2>Tus favoritos</h2>
+            <button id="cerrarFavoritos">✕</button>
+        </div>
+        
+        <div id="favoritosContainer" class="favoritos-body">
+            <p>Lista vacía</p>
+        </div>
+        
+    </aside>
+    
+    <!--MAIN-->
+    <main>
+        <h1 class="section-title">Movies</h1>
+        
+        <div class="filtros">
+            
+            <!--Buscador-->
+            <div class="search-box">
+                <input type="text"
+                id="movieInput"
+                placeholder="Escribe título de película"
+                >
+            </div>
+            <button id="buscarBtn" class="buscarBtn">Buscar</button>
+            
+            <!--Filtro (ícono embudo)-->
+            <div class="filtro-box">
+                <button id="filtroBtn">🔽</button>
+                
+                <div id="dropdownFiltro" class="dropdown-filtro">
+                    <p onclick="ordenarPeliculas('az')">A → Z</p>
+                    <p onclick="ordenarPeliculas('za')">Z → A</p>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!--CARDS-->
+            <!--Fijas-->
+            <section>
+                <h2>Destacadas</h2>
+                    <div id="cards-container" class="cards-container">
+                    </div>
+            </section>
+
+            <!--Carouseles-->
+            <section>
+                <h2>Acción</h2>
+
+                <div class="carousel-wrapper">
+                    <button class="prev" onclick="moveCarousel('accion', -1)">
+                        <img src="images/left-arrow.png" alt="flecha izquierda">
+                    </button>
+
+                    <div class="carousel-track" id="accionContainer"></div>
+
+                    <button class="next" onclick="moveCarousel('accion', 1)">
+                        <img src="images/right-arrow.png" alt="flecha derecha">
+                    </button>
+                </div>
+            </section>
+            <section>
+                <h2>Comedia</h2>
+                <div class="carousel-wrapper">
+                    <button class="prev" onclick="moveCarousel('comedia', -1)">
+                        <img src="images/left-arrow.png" alt="flecha izquierda">
+                    </button>
+
+                    <div class="carousel-track" id="comediaContainer"></div>
+
+                    <button class="next" onclick="moveCarousel('comedia', 1)">
+                        <img src="images/right-arrow.png" alt="flecha derecha">
+                    </button>
+                </div>
+            </section>
+            <section>
+                <h2>Drama / Policial</h2>
+                <div class="carousel-wrapper">
+                    <button class="prev" onclick="moveCarousel('drama', -1)">
+                        <img src="images/left-arrow.png" alt="flecha izquierda">
+                    </button>
+
+                    <div class="carousel-track" id="dramaContainer"></div>
+
+                    <button class="next" onclick="moveCarousel('drama', 1)">
+                        <img src="images/right-arrow.png" alt="flecha derecha">
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Moviefy &mdash; Candela Francisconi Torres &mdash; 2026</p>
+        </footer>
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</html>
